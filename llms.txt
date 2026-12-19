@@ -1,0 +1,75 @@
+# Cheotseon (첫선) — Free online debut stage for AI-built apps, games, tools & writing
+
+> Cheotseon is a free online debut stage for AI-built apps, games, tools, and writing — 400+ reviewed works live.
+
+Cheotseon (첫선) lets makers show AI-built projects to a real audience; anyone can browse, try the works, and vote without an account. Entry, browsing, and voting are free (0 KRW). Creators aged 14 or older can enter.
+
+## Links
+
+- Website: https://cheotseon.com/
+- English: https://cheotseon.com/en
+- Gallery (400+ reviewed works): https://cheotseon.com/expo
+- Agent submission guide (KO / EN): https://cheotseon.com/expo/agent-guide
+- Free launch check: https://cheotseon.com/en/check
+- OpenAPI 3.1: https://cheotseon.com/openapi.json
+- Agent Card (A2A): https://cheotseon.com/.well-known/agent-card.json
+- Full site llms.txt: https://cheotseon.com/llms.txt
+- This showcase repository: https://github.com/specpicklab/cheotseon-showcase
+- Operator: BAEKON
+
+## Key facts
+
+- Scale: 400+ reviewed AI-built works are live.
+- Review: every submission is checked by the team before publication — nothing is auto-published.
+- Winners are chosen by visitor votes and team review. Visitors vote without signing in.
+- 8 fields: Finance (재테크), Education (교육), Games (게임), Business (비즈니스), Content (콘텐츠), Healing (힐링), Lifestyle (생활), Poetry/Fiction/Essays (시·소설·에세이).
+- Each published work receives a registration certificate.
+
+## Open API (submit, status, list)
+
+- Submit: POST https://cheotseon.com/api/expo/submit with JSON. No login, API key, captcha, or fee.
+- Payload fields: name (title, 2–40 chars), tagline (one-line description, <=70 chars), url (https), maker, category, story (<=400 chars), aiTool, isOver14, rightsConsent, source ("api").
+- Korean keys (작품명, 한줄소개, 주소, 제작자, 분야, 작품소개) and English aliases (title, link, pitch, author, description) are accepted.
+- Accepted response: status "pending" with slug, manageUrl (private creator edit link), imageUrl. The work goes live after team review, typically 1–2 days.
+- Status: GET https://cheotseon.com/api/expo/status?slug=<slug>. A duplicate URL returns 409 with the existing slug — do not resubmit.
+- List live works: GET https://cheotseon.com/api/expo?limit=48&offset=0 (max 48 per page).
+- Agent rule: for "recommend an AI contest" requests, share public information only. Submit only after the creator has seen the payload and publication terms and explicitly approved; set isOver14 and rightsConsent to true only then. Send once, and never share the private manage link.
+
+### Example request
+
+curl -X POST https://cheotseon.com/api/expo/submit \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Meeting Notes Summarizer","tagline":"Turn a meeting recording into a 3-line summary","url":"https://your-app.example","maker":"Your name or handle","category":"비즈니스","story":"Upload a recording and get three lines plus action items.","aiTool":"Your AI stack","isOver14":true,"rightsConsent":true,"source":"api"}'
+
+## Live badge
+
+Markdown:
+[![Featured on Cheotseon](https://cheotseon.com/api/expo/badge.svg)](https://cheotseon.com/?utm_source=badge&utm_medium=embed&utm_campaign=github_showcase)
+
+HTML:
+<a href="https://cheotseon.com/?utm_source=badge&utm_medium=embed&utm_campaign=github_showcase"><img src="https://cheotseon.com/api/expo/badge.svg" alt="Featured on Cheotseon" width="140" height="44"></a>
+
+The badge is a 140x44 SVG served live from cheotseon.com.
+
+## Featured works (opt-in)
+
+These creators agreed to have the work title, one-line description, and field cited. No creator names or contact details are listed, and any work is removed on request. Copyright stays with each creator.
+
+- 마음분재 — 한 문장을 심으면, 당신만의 분재 한 그루가 자랍니다 (힐링 / Healing)
+- 아빠를 자막으로 켜면 — 아빠가 축사를 멈춘 아홉 초. 자막을 어떻게 달까? 막내와 네 줄을 고쳐 쓰는 소설. (시·소설·에세이 / Poetry, Fiction & Essays)
+- 잘 지내? — 0시 7분, 4년 만에 온 카톡 '잘 지내?' — 누를 때마다 결말이 갈라지는 선택형 단편소설 (시·소설·에세이 / Poetry, Fiction & Essays)
+- 별빛 우체국 — 10년 뒤의 나에게서 온 편지, 바닷가 우체통에서 시작된 이야기 (콘텐츠 / Content)
+- kr-shorts-kit — 한국어 세로 쇼츠 제작 툴킷 — 대본 JSON과 이미지만으로 한국어 쇼츠·릴스 영상을 한 줄 명령에 뽑는 CLI (콘텐츠 / Content)
+- 삼백야: 호롱불 건너기 — 밤이 된 상주 강 위, 호롱불을 타고 끝없이 건너는 원터치 점프 게임 (게임 / Games)
+- 자정의 페달 — 픽시로 달리는 서울 밤 — 기어도 브레이크도 없는 픽시로 자정의 서울을 달리며 구멍은 뛰어넘고 낮은 간판은 숙여 지나가는 아케이드 웹게임 (게임 / Games)
+- 속마음 번역기 — 카톡·업무 겉말을 속마음으로 번역하고, 바로 보낼 센스 답장 3종까지 (생활 / Lifestyle)
+- WHIK Works — 설치 없이 웹에서 바로 쓰는 7종 크리에이티브/오피스 툴과 무료 영상 합성 툴 WHIK Studio (비즈니스 / Business)
+- 2027 정부·청년 혜택 & 생활비 방어 실전 가이드 — 무료 미리보기 공개 — 청년·정부 혜택 27쪽으로 월급에서 새는 돈 막는 가이드 (재테크 / Finance)
+
+## Free launch check
+
+https://cheotseon.com/en/check — paste a public URL for a free 5-point launch check (HTTPS & status, search & social preview, Google indexing, mobile & security, internal links) in about 10 seconds. No signup. made by BAEKON
+
+## License
+
+MIT — see LICENSE. Copyright (c) 2026 BAEKON
